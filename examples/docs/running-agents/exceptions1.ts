@@ -54,7 +54,8 @@ async function main() {
       if (e.state) {
         try {
           agent.inputGuardrails = [fallbackGuardrail]; // fallback
-          const result = await run(agent, e.state);
+          // Input guardrails only run on the first turn of a new run
+          const result = await run(agent, e.state._originalInput); 
           console.log(result.finalOutput);
         } catch (ee) {
           if (ee instanceof InputGuardrailTripwireTriggered) {
